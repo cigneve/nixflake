@@ -18,9 +18,15 @@
         podConfig = {
           # Expose all the Web UI ports on the host via the Pod itself
           publishPorts = [
-            "80:80"   # Let's Encrypt HTTP challenge
-            "443:443"
-          ];
+              "127.0.0.1:19696:9696" # Prowlarr (Internal 9696 exposed to host localhost:19696)
+              "127.0.0.1:18989:8989" # Sonarr
+              "127.0.0.1:17878:7878" # Radarr
+              "127.0.0.1:18686:8686" # Lidarr
+              "127.0.0.1:18787:8787" # Readarr
+              "127.0.0.1:16767:6767" # Bazarr
+              "127.0.0.1:18090:8090" # qBittorrent
+              "127.0.0.1:18096:8096" # Jellyfin
+            ];
         };
       };
       containers.jellyfin = {
@@ -289,7 +295,7 @@
                 # Create standard directories
                 "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/qbittorrent/config/qBittorrent/config"
                 "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/data/torrents"
-                
+
                 # Declaratively update the INI file via Python
                 # "+${pkgs.writers.writePython3Bin "configure-qbittorrent" { } ''
                 #   import configparser
@@ -297,9 +303,9 @@
 
                 #   config_path = "/persistent/storage/qbittorrent/config/qBittorrent/config/qBittorrent.ini"
                 #   config = configparser.ConfigParser(interpolation=None)
-                  
+
                 #   # Keep ini keys case-sensitive
-                #   config.optionxform = str 
+                #   config.optionxform = str
 
                 #   if os.path.exists(config_path):
                 #       config.read(config_path)
@@ -320,68 +326,4 @@
       };
     };
 
-  # ==========================================
-  # CADDY - Reverse Proxy
-  # ==========================================
-  cig.services._.caddy.nixos = { pkgs, ... }:
-    let
-      # Define the Caddyfile declaratively.
-      # Because containers in a pod share a network namespace, 127.0.0.1 routes to the other containers.
-      caddyfile = pkgs.writeText "Caddyfile" ''
-        jellyfin.sun.hake-rainbow.ts.net {
-            reverse_proxy 127.0.0.1:8096
-        }
-        prowlarr.sun.hake-rainbow.ts.net {
-            reverse_proxy 127.0.0.1:9696
-        }
-        sonarr.sun.hake-rainbow.ts.net {
-            reverse_proxy 127.0.0.1:8989
-        }
-        radarr.sun.hake-rainbow.ts.net {
-            reverse_proxy 127.0.0.1:7878
-        }
-        lidarr.sun.hake-rainbow.ts.net {
-            reverse_proxy 127.0.0.1:8686
-        }
-        readarr.sun.hake-rainbow.ts.net {
-            reverse_proxy 127.0.0.1:8787
-        }
-        bazarr.sun.hake-rainbow.ts.net {
-            reverse_proxy 127.0.0.1:6767
-        }
-        qbittorrent.sun.hake-rainbow.ts.net {
-            reverse_proxy 127.0.0.1:8090
-        }
-      '';
-    in {
-      imports = [
-        inputs.home-manager.nixosModules.home-manager
-        inputs.quadlet-nix.nixosModules.quadlet
-      ];
-      virtualisation.quadlet.enable = true;
-      home-manager.users.services.imports = [ inputs.quadlet-nix.homeManagerModules.quadlet ];
-      home-manager.users.services.virtualisation.quadlet.containers.caddy = {
-        autoStart = true;
-        containerConfig = {
-          pod = "arr-pod.pod";
-          image = "docker.io/library/caddy:alpine";
-          volumes = [
-            # Mount the Nix-generated Caddyfile as read-only
-            "${caddyfile}:/etc/caddy/Caddyfile:ro,Z"
-            # Persistent storage for Let's Encrypt certificates is critical to avoid rate limits
-            "/persistent/storage/caddy/data:/data:Z,U"
-            "/persistent/storage/caddy/config:/config:Z,U"
-          ];
-          environments = {
-            "TZ" = "Etc/UTC";
-          };
-        };
-        serviceConfig = {
-          ExecStartPre = [
-            "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/caddy/data"
-            "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/caddy/config"
-          ];
-        };
-      };
-    };
 }

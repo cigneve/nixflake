@@ -32,18 +32,18 @@
               volumes = [
                 "/persistent/storage/slskd/app:/app:Z,U"
                 # Exposes the shared music folder so slskd can download to it and read shares
-                "/persistent/storage/navidrome/music:/music:Z,U"
+                "/persistent/storage/data/media/music:/data/media/music:Z,U"
               ];
               environments = {
                 "SLSKD_REMOTE_CONFIGURATION" = "true";
                 # Points slskd to look inside the mounted volume for shares
-                "SLSKD_SHARED_DIR" = "/music";
+                "SLSKD_SHARED_DIR" = "/data/media/music";
               };
             };
             serviceConfig = {
               ExecStartPre = [
                 "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/slskd/app"
-                "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/navidrome/music"
+                "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/data/media/music"
               ];
             };
           };

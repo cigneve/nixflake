@@ -30,6 +30,9 @@
       services._.lidarr
       services._.readarr
       services._.bazarr
+      services._.qbittorrent
+
+      torrent
 
       security._.sops
       lab._.cloudflare

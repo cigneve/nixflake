@@ -4,7 +4,7 @@
   config,
   ...
 }: {
-  cig.services.includes = [cig.services._.caddy];
+  # cig.services.includes = [cig.services._.caddy];
   cig.services.nixos = {
     pkgs,
     inputs',

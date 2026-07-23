@@ -18,14 +18,15 @@
         podConfig = {
           # Expose all the Web UI ports on the host via the Pod itself
           publishPorts = [
-              "127.0.0.1:19696:9696" # Prowlarr (Internal 9696 exposed to host localhost:19696)
-              "127.0.0.1:18989:8989" # Sonarr
-              "127.0.0.1:17878:7878" # Radarr
-              "127.0.0.1:18686:8686" # Lidarr
-              "127.0.0.1:18787:8787" # Readarr
-              "127.0.0.1:16767:6767" # Bazarr
-              "127.0.0.1:18090:8090" # qBittorrent
-              "127.0.0.1:18096:8096" # Jellyfin
+              "9696:9696" # Prowlarr (Internal 9696 exposed to host localhost:19696)
+              "8989:8989" # Sonarr
+              "7878:7878" # Radarr
+              "8686:8686" # Lidarr
+              "8787:8787" # Readarr
+              "6767:6767" # Bazarr
+              "8090:8090" # qBittorrent
+              "8096:8096" # Jellyfin
+              "5055:5055" # Seerr
             ];
         };
       };

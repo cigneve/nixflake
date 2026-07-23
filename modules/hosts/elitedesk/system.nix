@@ -24,6 +24,7 @@
       services._.explo
 
       services._.jellyfin
+      services._.seerr
       services._.prowlarr
       services._.radarr
       services._.sonarr
@@ -31,6 +32,7 @@
       services._.readarr
       services._.bazarr
       services._.qbittorrent
+      services._.radicale
 
       torrent
 

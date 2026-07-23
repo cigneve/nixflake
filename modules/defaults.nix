@@ -188,7 +188,6 @@
           canTouchEfiVariables = true;
           # efiSysMountPoint = "/boot/efi";
         };
-        timeout = null; # Remain in boot menu indefinitely.
       };
       supportedFilesystems = [
         "ntfs"

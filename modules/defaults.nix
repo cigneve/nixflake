@@ -194,7 +194,7 @@
       ];
       # kernelPackages = ;
       # kernelPackages = pkgs.linuxPackages_latest;
-      kernelPackages = pkgs.linuxPackages_xanmod_latest;
+      # kernelPackages = pkgs.linuxPackages_xanmod_latest;
       extraModulePackages = [
         # pkgs.linuxPackages_zen.kernel
         # pkgs.linuxPackages_latest.kernel

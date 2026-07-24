@@ -1,10 +1,9 @@
 {
   cig,
-  pkgs,
   lib,
   ...
 }: {
-  cig.plasma.nixos = {
+  cig.plasma.nixos = {pkgs,...}:{
     environment.systemPackages = with pkgs; [
       kdePackages.kdeconnect-kde
     ];

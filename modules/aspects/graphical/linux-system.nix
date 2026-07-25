@@ -1,18 +1,14 @@
 {
-  pkgs,
-  lib,
-  config,
-  flakeModules,
   ...
 }: {
-  cig.linuxSystem._.pipewire.nixos = {
+  cig.linuxSystem._.pipewire.nixos = {pkgs,...}:{
     hardware.graphics.enable = true;
 
     security.polkit.enable = true;
 
     boot = {
-      tmp.useTmpfs = true;
-      kernel.sysctl."kernel.sysrq" = 1;
+      # tmp.useTmpfs = true;
+      # kernel.sysctl."kernel.sysrq" = 1;
     };
 
     users.users.baba.packages = with pkgs; [
@@ -21,7 +17,15 @@
 
     virtualisation.waydroid.enable = true;
 
+
+    programs.firefox = {
+      enable = true;
+      package = pkgs.firefox;
+      nativeMessagingHosts.packages = [ pkgs.firefoxpwa ];
+    };
+
     environment.systemPackages = with pkgs; [
+      pkgs.firefoxpwa
       evince
       imv
       wl-clipboard

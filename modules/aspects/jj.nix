@@ -10,10 +10,8 @@
     programs.jujutsu = {
       enable = true;
       settings = {
-        user = {
-        };
         aliases = {
-          tug = ["bookmark" "move" "--from" "heads(::@- & bookmarks())" "-to" "@-"];
+          tug = ["bookmark" "move" "--from" "heads(::@- & bookmarks())" "--to" "@-"];
         };
         ui = {
           color = "always";

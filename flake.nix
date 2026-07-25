@@ -2,6 +2,11 @@
   description = "My personal Nix infrastructure using dendritic pattern with Den framework.";
 
   inputs = {
+    asus-numberpad-driver = {
+      url = "github:asus-linux-drivers/asus-numberpad-driver"; # or this line for using master branch with the latest changes which may be not stable
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    
     impermanence.url = "github:nix-community/impermanence";
     den.url = "github:denful/den";
     flake-parts.url = "github:hercules-ci/flake-parts";

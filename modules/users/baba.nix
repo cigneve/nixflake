@@ -12,6 +12,8 @@ in
   den.aspects.baba.includes = [
     cig.shells._.fish
     cig.editors._.helix
+    cig.terminal._.ghostty
+    
     cig.git
     cig.jj
     cig.fzf
@@ -123,6 +125,10 @@ in
         #   signByDefault = true;
         # };
         # TODO: sendemail config
+      };
+
+      programs.jujutsu = {
+        settings.user = { inherit name email; };
       };
 
       programs.ssh = {

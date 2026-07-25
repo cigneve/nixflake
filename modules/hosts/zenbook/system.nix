@@ -5,7 +5,7 @@
   ...
 }:
 {
-  den.hosts.x86_64-linux.zenbook= {
+  den.hosts.x86_64-linux.zenbook = {
     description = "Zenbook";
     users.baba = { };
   };
@@ -17,95 +17,122 @@
       torrent
 
       plasma
-      editors._.helix
-      terminal._.ghostty
       shells._.fish
-      
-      security._.sops
-      lab._.cloudflare
-      cig.network._.tailscale
+      linuxSystem._.pipewire
+
+      network._.tailscale
+      impermanence._.systemd
       (den.batteries.vm-autologin "baba")
     ];
-    nixos = {lib,...}:{
-      imports = [
-        inputs.disko.nixosModules.disko
-        inputs.impermanence.nixosModules.impermanence
-        ./_disko.nix
-      ];
-
-      # TODO: add to aspect
-      services.displayManager.sddm = {
-        enable = true;
-
-        # Enables experimental Wayland support
-        wayland.enable = true;
-      };
-      
-      # Boot esnasında /persist dizininin erken hazır olması gerekir
-      fileSystems."/persist".neededForBoot = true;
-      fileSystems."/boot".neededForBoot = true;
-
-      environment.persistence."/persist" = {
-        hideMounts = true;
-        directories = [
-          "/var/log"
-          "/var/lib/bluetooth"
-          "/var/lib/nixos"
-          "/var/lib/systemd/coredump"
-          "/etc/NetworkManager/system-connections"
-        ];
-        files = [
-          "/etc/machine-id"
-          "/etc/ssh/ssh_host_rsa_key"
-          "/etc/ssh/ssh_host_rsa_key.pub"
-          "/etc/ssh/ssh_host_ed25519_key"
-          "/etc/ssh/ssh_host_ed25519_key.pub"
+    nixos =
+      {
+        lib,
+        pkgs,
+        utils,
+        ...
+      }:
+      {
+        imports = [
+          inputs.disko.nixosModules.disko
+          inputs.impermanence.nixosModules.impermanence
+          inputs.asus-numberpad-driver.nixosModules.default
+          ./_disko.nix
         ];
 
-        # 'baba' kullanıcısına özel kalıcı dizinler
-        users.baba = {
-          directories = [
-            "Downloads"
-            "Documents"
-            "Pictures"
-            "Videos"
-            "Projects"
-            ".local/share/keyrings"
-            ".gnupg"
-            ".ssh"
-          ];
+        services.asus-numberpad-driver = {
+          enable = true;
+          layout = "up5401ea";
+          wayland = true;
+          runtimeDir = "/run/user/1000/";
+          waylandDisplay = "wayland-0";
+          ignoreWaylandDisplayEnv = false;
+          config = {
+            # e.g. "activation_time" = "0.5";
+            # More Configuration Options
+          };
         };
+
+        # Assuming gnome-calculator is installed
+        environment.systemPackages = [ pkgs.qalculate-qt ];
+        # Configure custom keybinding for calculator
+        # dconf.settings = {
+        #   "org/gnome/settings-daemon/plugins/media-keys" = {
+        #     # Empty the default bindings if present
+        #     calculator = [ "''" ];
+        #     calculator-static = [ "''" ];
+
+        #     # Set up custom keybinding
+        #     custom-keybindings = [
+        #       "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/"
+        #     ];
+        #   };
+
+        #   # Configure the custom keybinding
+        #   "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0" = {
+        #     name = "Calculator";
+        #     binding = "XF86Calculator";
+        #     command = "sh -c 'if pidof qalculate-qt > /dev/null; then kill $(pidof gnome-calculator); else qalculate-qt; fi'";
+        #   };
+        # };
+
+        environment.sessionVariables = {
+          KWIN_FORCE_ASSUME_HDR_SUPPORT = "1";
+        };
+
+        services.thermald.enable = true;
+
+        # TODO: add to aspect
+        services.displayManager.sddm = {
+          enable = true;
+
+          # Enables experimental Wayland support
+          wayland.enable = true;
+        };
+
+        # Boot esnasında /persist dizininin erken hazır olması gerekir
+        fileSystems."/persist".neededForBoot = true;
+        fileSystems."/boot".neededForBoot = true;
+
+        environment.persistence."/persist" = {
+          hideMounts = true;
+          directories = [
+            "/var/log"
+            "/var/lib/bluetooth"
+            "/var/lib/nixos"
+            "/var/lib/systemd/coredump"
+            "/etc/NetworkManager/system-connections"
+          ];
+          files = [
+            "/etc/machine-id"
+            "/etc/ssh/ssh_host_rsa_key"
+            "/etc/ssh/ssh_host_rsa_key.pub"
+            "/etc/ssh/ssh_host_ed25519_key"
+            "/etc/ssh/ssh_host_ed25519_key.pub"
+          ];
+
+          # 'baba' kullanıcısına özel kalıcı dizinler
+          users.baba = {
+            directories = [
+              "Downloads"
+              "Documents"
+              "Pictures"
+              "Videos"
+              "Projects"
+              ".config/mozilla"
+              ".config/emacs"
+              "org"
+              "org-roam"
+              ".local/share/keyrings"
+              ".gnupg"
+              ".ssh"
+            ];
+            files = [
+              ".local/share/fish/fish_history"
+            ];
+          };
+        };
+
+
       };
-      # Systemd initrd aktifse
-      boot.initrd.systemd.enable = false;
-
-      boot.initrd.postResumeCommands = lib.mkAfter ''
-        mkdir /btrfs_tmp
-        mount /dev/nvme0n1p2 /btrfs_tmp
-        if [[ -e /btrfs_tmp/root ]]; then
-            mkdir -p /btrfs_tmp/old_roots
-            timestamp=$(date --date="@$(stat -c %Y /btrfs_tmp/root)" "+%Y-%m-%-d_%H:%M:%S")
-            mv /btrfs_tmp/root "/btrfs_tmp/old_roots/$timestamp"
-        fi
-
-        delete_subvolume_recursively() {
-            IFS=$'\n'
-            for i in $(btrfs subvolume list -o "$1" | cut -f 9- -d ' '); do
-                delete_subvolume_recursively "/btrfs_tmp/$i"
-            done
-            btrfs subvolume delete "$1"
-        }
-
-        for i in $(find /btrfs_tmp/old_roots/ -maxdepth 1 -mtime +30); do
-            delete_subvolume_recursively "$i"
-        done
-
-        btrfs subvolume create /btrfs_tmp/root
-        umount /btrfs_tmp
-      '';
-      boot.loader.systemd-boot.enable = true;
-      system.stateVersion = "26.05";
-      boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod" "vmd"];
-    };
   };
 }

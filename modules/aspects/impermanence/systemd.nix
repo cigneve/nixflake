@@ -13,9 +13,9 @@
         before = [ "sysroot.mount" ];
 
         # Wait for the disk to appear
-        requires = [ "${utils.escapeSystemdPath "/dev/root_vg/root"}.device" ];
+        requires = [ "${utils.escapeSystemdPath "/dev/nvme0n1p2"}.device" ];
         after = [
-          "${utils.escapeSystemdPath "/dev/root_vg/root"}.device"
+          "${utils.escapeSystemdPath "/dev/nvme0n1p2"}.device"
           # Allow hibernation to resume before trying to alter any data
           "local-fs-pre.target"
         ];

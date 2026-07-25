@@ -134,15 +134,22 @@
               "Limbo" # For manual deletion
             ];
             files = [
-              ".local/share/fish/fish_history"
+              # ".local/share/fish/fish_history"
             ];
           };
         };
 
-
+        boot.loader.systemd-boot.enable = true;
+        system.stateVersion = "26.05";
+        boot.initrd.availableKernelModules = [
+          "nvme"
+          "xhci_pci"
+          "ahci"
+          "usbhid"
+          "usb_storage"
+          "sd_mod"
+          "vmd"
+        ];
       };
-      boot.loader.systemd-boot.enable = true;
-      system.stateVersion = "26.05";
-      boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod" "vmd"];
   };
 }

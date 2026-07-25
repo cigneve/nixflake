@@ -141,5 +141,8 @@
 
 
       };
+      boot.loader.systemd-boot.enable = true;
+      system.stateVersion = "26.05";
+      boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod" "vmd"];
   };
 }

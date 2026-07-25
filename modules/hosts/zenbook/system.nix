@@ -12,6 +12,7 @@
 
   den.aspects.zenbook = {
     includes = with cig; [
+      gaming
       cig.ssh
 
       torrent

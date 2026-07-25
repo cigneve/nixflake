@@ -21,6 +21,7 @@
       shells._.fish
       linuxSystem._.pipewire
 
+      nix-ld
       network._.tailscale
       impermanence._.systemd
       (den.batteries.vm-autologin "baba")
@@ -39,6 +40,10 @@
           inputs.asus-numberpad-driver.nixosModules.default
           ./_disko.nix
         ];
+        hardware.bluetooth = {
+          enable = true;
+          powerOnBoot = false;
+        };
 
         services.asus-numberpad-driver = {
           enable = true;
@@ -126,6 +131,7 @@
               ".local/share/keyrings"
               ".gnupg"
               ".ssh"
+              "Limbo" # For manual deletion
             ];
             files = [
               ".local/share/fish/fish_history"

@@ -9,14 +9,15 @@ let
   username = "baba";
 in
 {
-  den.aspects.baba.includes = [
-    cig.shells._.fish
-    cig.editors._.helix
-    cig.terminal._.ghostty
-    
-    cig.git
-    cig.jj
-    cig.fzf
+  den.aspects.baba.includes = with cig;[
+    shells._.fish
+    editors._.helix
+    terminal._.ghostty
+    mpv    
+    git
+    yazi
+    jj
+    fzf
   ];
   den.aspects.baba.homeManager =
     {

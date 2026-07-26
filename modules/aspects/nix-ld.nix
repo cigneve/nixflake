@@ -177,6 +177,9 @@
         xorg.xcbutilkeysyms
         xorg.xcbutilrenderutil
 
+        qt6.qtdeclarative
+        qt6.qtbase
+
       ];
     };
 

@@ -45,6 +45,8 @@
           powerOnBoot = false;
         };
 
+        services.earlyoom.enable = true;
+
         services.asus-numberpad-driver = {
           enable = true;
           layout = "up5401ea";
@@ -116,27 +118,33 @@
             "/etc/ssh/ssh_host_ed25519_key.pub"
           ];
 
-          # 'baba' kullanıcısına özel kalıcı dizinler
-          users.baba = {
-            directories = [
-              "Downloads"
-              "Documents"
-              "Pictures"
-              "Videos"
-              "Projects"
-              ".config/mozilla"
-              ".config/emacs"
-              "org"
-              "org-roam"
-              ".local/share/keyrings"
-              ".gnupg"
-              ".ssh"
-              "Limbo" # For manual deletion
-            ];
-            files = [
-              # ".local/share/fish/fish_history"
-            ];
-          };
+          # TODO: i am persisting entire home for now
+          # users.baba = {
+          #   directories = [
+          #     ".local/share/Steam"
+          #     ".steam"
+          #     "Downloads"
+          #     "Documents"
+          #     "Pictures"
+          #     "Videos"
+          #     "Projects"
+          #     ".config/mozilla"
+          #     ".config/emacs"
+          #     "org"
+          #     "org-roam"
+          #     ".local/share/keyrings"
+          #     ".gnupg"
+          #     ".ssh"
+          #     "bunusilme"
+          #     "bunusilme2/"
+          #     "bunusilme3"
+          #     "Limbo" # For manual deletion
+          #   ];
+          #   files = [
+          #     "bunusilmefile"
+          #     # ".local/share/fish/fish_history"
+          #   ];
+          # };
         };
 
         boot.loader.systemd-boot.enable = true;

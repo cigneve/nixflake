@@ -30,6 +30,10 @@
                     mountpoint = "/";
                     mountOptions = [ "compress=zstd" "noatime" ];
                   };
+                  "/home" = {
+                    mountpoint = "/home";
+                    mountOptions = [ "compress=zstd" "noatime" ];
+                  };
                   "/persist" = {
                     mountpoint = "/persist";
                     mountOptions = [ "compress=zstd" "noatime" ];

@@ -20,6 +20,7 @@
       plasma
       shells._.fish
       linuxSystem._.pipewire
+      ir-login
 
       nix-ld
       network._.tailscale

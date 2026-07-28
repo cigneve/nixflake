@@ -18,6 +18,7 @@ in
     yazi
     jj
     fzf
+    ai-coding
   ];
   den.aspects.baba.homeManager =
     {
@@ -71,7 +72,7 @@ in
           python3
           # (python3.withPackages (ps: with ps; [regex]))
           # poetry
-          pipx
+          # python312Packages.pipx
           gcc
           # Go
           go

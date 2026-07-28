@@ -33,7 +33,6 @@
       pop-gtk-theme
       glib
       paper-icon-theme
-      firefox
       chromium
       qutebrowser
       polkit

@@ -3,47 +3,71 @@
     { config, pkgs, ... }:
 
     let
-      # Ekran adınızı kscreen-doctor -o çıktısına göre değiştirin
       displayOutput = "eDP-1";
-
-      # AC (Priz) Scripti: 120Hz + HDR Açık
-      setAcProfile = pkgs.writeShellScriptBin "set-ac-display" ''
-        # XDG_RUNTIME_DIR ve WAYLAND_DISPLAY tespiti (kscreen-doctor'ın doğru kullanıcı oturumuna erişmesi için)
-        USER=$(who | grep '(' | head -n1 | awk '{print $1}')
-        USER_ID=$(id -u "$USER")
-
-        export XDG_RUNTIME_DIR="/run/user/$USER_ID"
-        export WAYLAND_DISPLAY="wayland-0"
-
-        # kscreen-doctor ile 120Hz ve HDR aktifleştirme
-        su "$USER" -c "${pkgs.kdePackages.kscreen}/bin/kscreen-doctor output.${displayOutput}.mode.1 output.${displayOutput}.hdr.enable"
-      '';
-
-      # Batarya Scripti: 60Hz + HDR Kapalı
-      setBatteryProfile = pkgs.writeShellScriptBin "set-battery-display" ''
-        USER=$(who | grep '(' | head -n1 | awk '{print $1}')
-        USER_ID=$(id -u "$USER")
-
-        export XDG_RUNTIME_DIR="/run/user/$USER_ID"
-        export WAYLAND_DISPLAY="wayland-0"
-
-        # kscreen-doctor ile 60Hz ve HDR kapatma
-        su "$USER" -c "${pkgs.kdePackages.kscreen}/bin/kscreen-doctor output.${displayOutput}.mode.0 output.${displayOutput}.hdr.disable"
-      '';
     in
     {
-      # Gereksiz paket çakışmalarını önlemek için sistem paketlerine ekleme
+      services.power-profiles-daemon.enable = true;
+
       environment.systemPackages = [
-        pkgs.kdePackages.kscreen
+        pkgs.kdePackages.libkscreen
+        pkgs.power-profiles-daemon
       ];
 
-      # Güç durumu değişimlerini yakalayan udev kuralları
-      services.udev.extraRules = ''
-        # Şarja takıldığında (AC)
-        SUBSYSTEM=="power_supply", ATTR{online}=="1", RUN+="${setAcProfile}/bin/set-ac-display"
+      # 1. KULLANICI SERVİSLERİ (User-level systemd services)
+      # Bu servisler doğrudan sizin KDE/Wayland oturumunuz içerisinde çalışır.
+      systemd.user.services = {
+        # AC Servisi
+        display-ac-sync = {
+          description = "AC Power Display Profile (120Hz + HDR Enabled)";
+          serviceConfig = {
+            Type = "oneshot";
+            ExecStart = "${pkgs.kdePackages.libkscreen}/bin/kscreen-doctor output.${displayOutput}.mode.2880x1800@120 output.${displayOutput}.hdr.enable";
+          };
+        };
 
-        # Şarjdan çıkarıldığında (Batarya)
-        SUBSYSTEM=="power_supply", ATTR{online}=="0", RUN+="${setBatteryProfile}/bin/set-battery-display"
+        # Batarya Servisi
+        display-bat-sync = {
+          description = "Battery Display Profile (60Hz + HDR Disable)";
+          serviceConfig = {
+            Type = "oneshot";
+            ExecStart = "${pkgs.kdePackages.libkscreen}/bin/kscreen-doctor output.${displayOutput}.mode.2880x1800@60 output.${displayOutput}.hdr.disable";
+          };
+        };
+      };
+
+      # 2. SİSTEM SERVİSLERİ (CPU profili için)
+      systemd.services = {
+        power-profile-ac = {
+          description = "Set CPU Profile to Performance";
+          serviceConfig = {
+            Type = "oneshot";
+            ExecStart = "${pkgs.power-profiles-daemon}/bin/powerprofilesctl set balanced";
+          };
+        };
+
+        power-profile-battery = {
+          description = "Set CPU Profile to Power-Saver";
+          serviceConfig = {
+            Type = "oneshot";
+            ExecStart = "${pkgs.power-profiles-daemon}/bin/powerprofilesctl set power-saver";
+          };
+        };
+      };
+
+      # 2. UDEV KURALLARI
+      # udev sadece ilgili kullanıcı servisini ve power-profiles-daemon'ı tetikler.
+      services.udev.extraRules = ''
+        # Prizde (AC0 = 1)
+        SUBSYSTEM=="power_supply", KERNEL=="AC0", ATTR{online}=="1", \
+          TAG+="systemd", \
+          ENV{SYSTEMD_WANTS}+="power-profile-ac.service", \
+          ENV{SYSTEMD_USER_WANTS}+="display-ac-sync.service"
+
+        # Bataryada (AC0 = 0)
+        SUBSYSTEM=="power_supply", KERNEL=="AC0", ATTR{online}=="0", \
+          TAG+="systemd", \
+          ENV{SYSTEMD_WANTS}+="power-profile-battery.service", \
+          ENV{SYSTEMD_USER_WANTS}+="display-bat-sync.service"
       '';
     };
 }

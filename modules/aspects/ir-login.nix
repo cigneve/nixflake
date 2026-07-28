@@ -18,6 +18,7 @@
       howdy.enable = true;
       # PAM (Authentication) Entegrasyonu
       services = {
+        polkit.howdy.control = "[success=1 default=ignore]";
         sudo.howdy.control = config.security.pam.howdy.control; # Sudo komutlarında yüz tanıma
         login.howdy.control = config.security.pam.howdy.control; # TTY / Konsol girişinde
         sddm.howdy.control = config.security.pam.howdy.control; # KDE SDDM kullanıyorsanız

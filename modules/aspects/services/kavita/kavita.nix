@@ -1,4 +1,4 @@
-{cig, ...}: {
+{
   cig.services._.kavita.nixos = {
     pkgs,
     inputs',

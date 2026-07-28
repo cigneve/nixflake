@@ -65,6 +65,7 @@
 
         # Assuming gnome-calculator is installed
         environment.systemPackages = [ pkgs.qalculate-qt ];
+        environment.localBinInPath = true;
         # Configure custom keybinding for calculator
         # dconf.settings = {
         #   "org/gnome/settings-daemon/plugins/media-keys" = {

@@ -109,6 +109,7 @@
             "/var/log"
             "/var/lib/bluetooth"
             "/var/lib/nixos"
+            "/var/lib/howdy"
             "/var/lib/systemd/coredump"
             "/etc/NetworkManager/system-connections"
           ];

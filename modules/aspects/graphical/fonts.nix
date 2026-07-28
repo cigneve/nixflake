@@ -20,8 +20,8 @@
       fira
       libertine
       roboto
-      proggy
-      cozette
+      source-sans
+      source-sans-pro
     ];
     fontconfig.defaultFonts = {
       serif = [personalFonts.serifAlias];

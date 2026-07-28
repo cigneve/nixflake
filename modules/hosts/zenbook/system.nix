@@ -14,6 +14,7 @@
     includes = with cig; [
       gaming
       cig.ssh
+      fonts
 
       torrent
 

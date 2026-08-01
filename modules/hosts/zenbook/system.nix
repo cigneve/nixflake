@@ -15,6 +15,7 @@
       gaming
       cig.ssh
       fonts
+      security._.sops
 
       torrent
 

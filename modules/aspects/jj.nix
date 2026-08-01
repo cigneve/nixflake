@@ -50,7 +50,7 @@
               if [[ -n "$TYPE" ]]; then
                   # Fetch last 50 commits and extract unique conventional scopes (e.g., feat(scope): -> scope)
                   N="''${JJ_SCOPE_LIMIT:-50}"
-                  PREV_SCOPES=$(jj log -n "$N" --no-graph -T 'description' 2>/dev/null \
+                  PREV_SCOPES=$(jj log -r :: -n "$N" --no-graph -T 'description' 2>/dev/null \
                       | grep -E '^[a-z]+(\([^)]+\))!?:' \
                       | sed -E 's/^[a-z]+\(([^)]+)\)!?:.*/\1/' \
                       | sort -u \

@@ -25,6 +25,8 @@
       ir-login
       power-toggle
 
+      flatpak
+
       nix-ld
       network._.tailscale
       impermanence._.systemd
@@ -38,6 +40,27 @@
         ...
       }:
       {
+        # Enable Libvirtd and QEMU
+        virtualisation.libvirtd = {
+          enable = true;
+          qemu = {
+            package = pkgs.qemu_kvm;
+            runAsRoot = true;
+            swtpm.enable = true; # Needed for TPM emulation (Windows 11 support)
+            # Enable virtio-fs if you plan to share folders with guest VMs
+            vhostUserPackages = with pkgs; [ virtiofsd ];
+          };
+        };
+
+        # Enable Virt-Manager GUI tool
+        programs.virt-manager.enable = true;
+
+
+        # Add your user to the libvirtd group to allow managing VMs without root
+        users.users.baba.extraGroups = [ "libvirtd" ];
+
+        # (Optional) Enable SPICE USB Redirection for passing USB devices into guests
+        virtualisation.spiceUSBRedirection.enable = true;
         imports = [
           inputs.disko.nixosModules.disko
           inputs.impermanence.nixosModules.impermanence
@@ -65,7 +88,7 @@
         };
 
         # Assuming gnome-calculator is installed
-        environment.systemPackages = [ pkgs.qalculate-qt ];
+        environment.systemPackages = [ pkgs.qalculate-qt pkgs.dnsmasq];
         environment.localBinInPath = true;
         # Configure custom keybinding for calculator
         # dconf.settings = {

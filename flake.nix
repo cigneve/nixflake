@@ -6,6 +6,8 @@
       url = "github:asus-linux-drivers/asus-numberpad-driver"; # or this line for using master branch with the latest changes which may be not stable
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     
     impermanence.url = "github:nix-community/impermanence";
     den.url = "github:denful/den";

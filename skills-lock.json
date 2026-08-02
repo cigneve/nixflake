@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "chat-with-anyone": {
+      "source": "NoizAI/skills",
+      "sourceType": "github",
+      "skillPath": "skills/chat-with-anyone/SKILL.md",
+      "computedHash": "f83285c9d12d9129f95db037f5b1ff8b483a99bd565490f737170dfb00b89d44"
+    }
+  }
+}

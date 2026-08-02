@@ -9,11 +9,11 @@ let
   username = "baba";
 in
 {
-  den.aspects.baba.includes = with cig;[
+  den.aspects.baba.includes = with cig; [
     shells._.fish
     editors._.helix
     terminal._.ghostty
-    mpv    
+    mpv
     git
     yazi
     jj
@@ -28,6 +28,17 @@ in
       ...
     }:
     {
+      imports = [
+        inputs.sops-nix.homeManagerModule
+      ];
+
+      sops = {
+        defaultSopsFile = ../../../secrets/user-secrets.yaml;
+        defaultSopsFileFormat = "yaml";
+
+        # Path to the user's private key for decryption
+        age.sshKeyPaths = ["/home/baba/.ssh/id_ed25519"];
+      };
       # programs.gnupg.agent.pinentryPackage = pkgs.pinentry-curses;
 
       home.sessionVariables = {

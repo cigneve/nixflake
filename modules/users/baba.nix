@@ -34,10 +34,18 @@ in
 
       sops = {
         defaultSopsFile = ../../../secrets/user-secrets.yaml;
-        defaultSopsFileFormat = "yaml";
+        defaultSopsFormat = "yaml";
 
         # Path to the user's private key for decryption
-        age.sshKeyPaths = ["/home/baba/.ssh/id_ed25519"];
+        age.sshKeyPaths = [ "/home/baba/.ssh/id_ed25519" ];
+        secrets.openrouter_api_key = {
+          # sopsFile = ./secrets.yml.enc; # optionally define per-secret files
+
+          # %r gets replaced with a runtime directory, use %% to specify a '%'
+          # sign. Runtime dir is $XDG_RUNTIME_DIR on linux and $(getconf
+          # DARWIN_USER_TEMP_DIR) on darwin.
+          path = "%r/openrouter.txt";
+        };
       };
       # programs.gnupg.agent.pinentryPackage = pkgs.pinentry-curses;
 

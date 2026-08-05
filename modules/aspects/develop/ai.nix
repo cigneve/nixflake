@@ -17,7 +17,7 @@
       {
         # 1. Environment variables to route both tools to OpenRouter via SOPS
         home.sessionVariables = {
-          OPENROUTER_API_KEY = "$(cat ${osConfig.sops.secrets.openrouter_api_key.path})";
+          OPENROUTER_API_KEY = "$(cat ~/.config/sops-nix/secrets/openrouter_api_key)";
           # Aider targets OpenRouter via OPENROUTER_API_KEY or OPENAI_API_KEY with openrouter base URL
           OPENAI_API_BASE = "https://openrouter.ai/api/v1";
         };

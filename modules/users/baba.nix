@@ -33,13 +33,13 @@ in
       ];
 
       sops = {
-        defaultSopsFile = ../../../secrets/user-secrets.yaml;
+        defaultSopsFile = ../../secrets/user-secrets.yaml;
         defaultSopsFormat = "yaml";
 
         # Path to the user's private key for decryption
         age.sshKeyPaths = [ "/home/baba/.ssh/id_ed25519" ];
         secrets.openrouter_api_key = {
-          # sopsFile = ./secrets.yml.enc; # optionally define per-secret files
+          sopsFile = ../../secrets/user-secrets.yaml; # optionally define per-secret files
 
           # %r gets replaced with a runtime directory, use %% to specify a '%'
           # sign. Runtime dir is $XDG_RUNTIME_DIR on linux and $(getconf
@@ -48,6 +48,8 @@ in
         };
       };
       # programs.gnupg.agent.pinentryPackage = pkgs.pinentry-curses;
+      #
+      programs.direnv.enable = true;
 
       home.sessionVariables = {
         TERM = "foot";

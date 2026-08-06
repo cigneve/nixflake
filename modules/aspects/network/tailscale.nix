@@ -1,12 +1,16 @@
 {
   cig.network._.tailscale.nixos =
     {
+      config,
       pkgs,
       ...
     }:
     {
-      services.tailscale.enable = true;
-      services.tailscale.useRoutingFeatures = "both";
+      services.tailscale = {
+        enable = true;
+        useRoutingFeatures = "both";
+        authKeyFile = config.sops.secrets.tskey.path;
+      };
       networking.firewall.checkReversePath = "loose";
       services.networkd-dispatcher = {
         enable = true;
@@ -22,5 +26,6 @@
           "/var/lib/tailscale"
         ];
       };
+      sops.secrets.tskey = { };
     };
 }

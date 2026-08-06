@@ -27,6 +27,8 @@
 
       flatpak
 
+      graphical._.sway
+
       nix-ld
       network._.tailscale
       impermanence._.systemd

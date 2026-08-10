@@ -29,14 +29,14 @@
     };
 
     # Wired: systemd-networkd
-    networking.useNetworkd = true;
-    systemd.network.networks."40-wired" = {
-      matchConfig = {Name = lib.mkForce "enp* eth*";};
-      DHCP = "yes";
-      networkConfig = {
-        IPv6PrivacyExtensions = "yes";
-      };
-    };
+    # networking.useNetworkd = true;
+    # systemd.network.networks."40-wired" = {
+    #   matchConfig = {Name = lib.mkForce "enp* eth*";};
+    #   DHCP = "yes";
+    #   networkConfig = {
+    #     IPv6PrivacyExtensions = "yes";
+    #   };
+    # };
 
     # TODO: Anonymize=yes ? Makes requests grow in size though
 
@@ -53,7 +53,15 @@
       enable = true;
       dns = "systemd-resolved";
     };
+    # 1. Disable NetworkManager Wi-Fi power saving
+    networking.networkmanager.wifi.powersave = false;
 
+    # 2. Configure Intel iwlwifi/iwlmvm drivers for maximum throughput & stability
+    boot.extraModprobeConfig = ''
+      options iwlwifi power_save=0
+      options iwlmvm power_scheme=1
+      options iwlwifi uapsd_disable=1
+    '';
     environment.systemPackages = with pkgs; [openvpn];
   };
 }

@@ -19,6 +19,8 @@ in
     jj
     fzf
     ai-coding
+    tmux
+    activitywatch
   ];
   den.aspects.baba.homeManager =
     {
@@ -186,6 +188,7 @@ in
       programs.watson = {
         enable = true;
       };
+      programs.vscode.enable = true;
     };
   den.aspects.baba.nixos =
     {

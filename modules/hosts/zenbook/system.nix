@@ -12,6 +12,7 @@
 
   den.aspects.zenbook = {
     includes = with cig; [
+      # focus
       gaming
       cig.ssh
       fonts
@@ -23,12 +24,16 @@
       shells._.fish
       linuxSystem._.pipewire
       ir-login
-      power-toggle
+      # power-toggle
+
+      develop._.system
 
       flatpak
 
-      graphical._.sway
+      # graphical._.sway
 
+
+      # networking
       nix-ld
       network._.tailscale
       impermanence._.systemd
@@ -42,6 +47,15 @@
         ...
       }:
       {
+
+        i18n.inputMethod = {
+          enable = true;
+          type = "ibus";
+          # fcitx5.addons = with pkgs; [
+          #   fcitx5-mozc
+          #   fcitx5-gtk
+          # ];
+        };
         # Enable Libvirtd and QEMU
         virtualisation.libvirtd = {
           enable = true;
@@ -57,7 +71,6 @@
         # Enable Virt-Manager GUI tool
         programs.virt-manager.enable = true;
 
-
         # Add your user to the libvirtd group to allow managing VMs without root
         users.users.baba.extraGroups = [ "libvirtd" ];
 
@@ -71,8 +84,10 @@
         ];
         hardware.bluetooth = {
           enable = true;
-          powerOnBoot = false;
+          # powerOnBoot = false;
         };
+
+        boot.kernelPackages = pkgs.linuxPackages_latest;
 
         services.earlyoom.enable = true;
 
@@ -90,7 +105,11 @@
         };
 
         # Assuming gnome-calculator is installed
-        environment.systemPackages = [ pkgs.qalculate-qt pkgs.dnsmasq];
+        environment.systemPackages = [
+          pkgs.qalculate-qt
+          pkgs.dnsmasq
+          pkgs.gnome-network-displays
+        ];
         environment.localBinInPath = true;
         # Configure custom keybinding for calculator
         # dconf.settings = {
@@ -177,7 +196,20 @@
           #   ];
           # };
         };
+        boot.kernelParams = [
+          # Prevents the CNVi bus from going into unresponsive L1 sub-states
+          "pcie_aspm=off"
+        ];
 
+        boot.extraModprobeConfig = ''
+          # Disable driver-level power savings that trigger the uCode timeout
+          options iwlwifi power_save=0
+          options iwlmvm power_scheme=1
+          options iwlwifi uapsd_disable=1
+
+          # Disable internal hardware power transitions triggering the reset
+          options iwlwifi d0i3_disable=1
+        '';
         boot.loader.systemd-boot.enable = true;
         system.stateVersion = "26.05";
         boot.initrd.availableKernelModules = [
@@ -189,6 +221,12 @@
           "sd_mod"
           "vmd"
         ];
+
+        xdg.portal = {
+          enable = true;
+          extraPortals = [ pkgs.xdg-desktop-portal-gtk pkgs.kdePackages.xdg-desktop-portal-kde];
+        };
+
       };
   };
 }

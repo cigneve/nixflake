@@ -30,7 +30,7 @@
       imv
       wl-clipboard
       dragon-drop
-      pop-gtk-theme
+      # pop-gtk-theme
       glib
       paper-icon-theme
       chromium

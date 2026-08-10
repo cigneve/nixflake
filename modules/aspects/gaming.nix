@@ -14,6 +14,6 @@
     programs.steam = {
       enable = true;
     };
-    environment.systemPackages = with pkgs; [ steam chiaki-ng];
+    environment.systemPackages = with pkgs; [ chiaki-ng];
   };
 }

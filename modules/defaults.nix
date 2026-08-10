@@ -30,22 +30,22 @@
         #   environment.systemPackages = [ pkgs.nur.repos.mic92.hello-nur ];
         # })
       ];
-      services.avahi = {
-        enable = true;
-        nssmdns4 = true; # IPv4 için mDNS hostname çözümlemesi
-        nssmdns6 = true; # IPv6 için mDNS hostname çözümlemesi
+      # services.avahi = {
+      #   enable = true;
+      #   nssmdns4 = true; # IPv4 için mDNS hostname çözümlemesi
+      #   nssmdns6 = true; # IPv6 için mDNS hostname çözümlemesi
 
-        publish = {
-          enable = true;
-          addresses = true; # IP adreslerini yayınlar
-          domain = true; # Local domain adını yayınlar
-          userServices = true; # Özel .service tanımlarını yayınlar
-          workstation = true; # İş istasyonu servisi olarak yayınlar
-        };
-      };
+      #   publish = {
+      #     enable = true;
+      #     addresses = true; # IP adreslerini yayınlar
+      #     domain = true; # Local domain adını yayınlar
+      #     userServices = true; # Özel .service tanımlarını yayınlar
+      #     workstation = true; # İş istasyonu servisi olarak yayınlar
+      #   };
+      # };
 
       # mDNS UDP 5353 portu üzerinden çalıştığı için güvenlik duvarından izin verilmelidir
-      networking.firewall.allowedUDPPorts = [ 5353 ];
+      # networking.firewall.allowedUDPPorts = [ 5353 ];
       hardware.enableAllFirmware = true;
       hardware.enableRedistributableFirmware = true;
 

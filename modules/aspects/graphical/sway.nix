@@ -6,7 +6,7 @@
     ];
 
     # Enables Gnome Keyring to store secrets for applications.
-    services.gnome.gnome-keyring.enable = true;
+    # services.gnome.gnome-keyring.enable = true;
 
     # Enable Sway.
     programs.sway = {

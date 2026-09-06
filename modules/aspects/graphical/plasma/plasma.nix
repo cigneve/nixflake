@@ -14,15 +14,6 @@
     environment.systemPackages = with pkgs; [
       kdePackages.kdeconnect-kde
       kdePackages.flatpak-kcm
-    ];
-    environment.plasma6.excludePackages = with pkgs.kdePackages; [
-      # plasma-browser-integration
-      konsole
-      oxygen
-      kate
-      elisa
-    ];
-    environment.systemPackages = [
       (pkgs.kdePackages.spectacle.override {
         tesseractLanguages = [
           "eng"
@@ -31,13 +22,21 @@
       })
     ];
 
+    environment.plasma6.excludePackages = with pkgs.kdePackages; [
+      # plasma-browser-integration
+      konsole
+      oxygen
+      kate
+      elisa
+    ];
+
     # Ensure PipeWire is active for Wayland screen sharing
-      security.rtkit.enable = true;
-      services.pipewire = {
-        enable = true;
-        alsa.enable = true;
-        pulse.enable = true;
-      };
+    security.rtkit.enable = true;
+    services.pipewire = {
+      enable = true;
+      alsa.enable = true;
+      pulse.enable = true;
+    };
     services = {
       # Scaling factor for fonts and graphical elements on the screen
       xserver = {

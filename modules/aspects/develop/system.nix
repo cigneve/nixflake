@@ -3,7 +3,7 @@
     environment =
       let
         envVars = {
-          PAGER = "bat";
+          PAGER = "less";
           LESS = "-iFJMRWX -z-4 -x4";
           HELIX_RUNTIME = "${pkgs.helix}/lib/runtime";
           EDITOR = "${pkgs.helix}/bin/hx";

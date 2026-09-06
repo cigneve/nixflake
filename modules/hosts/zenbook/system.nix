@@ -32,10 +32,13 @@
 
       # graphical._.sway
 
-
       # networking
       nix-ld
       network._.tailscale
+      nix-ld
+      podman
+      network._.tailscale
+      networking
       impermanence._.systemd
       (den.batteries.vm-autologin "baba")
     ];
@@ -109,6 +112,7 @@
           pkgs.qalculate-qt
           pkgs.dnsmasq
           pkgs.gnome-network-displays
+          pkgs.ngrok
         ];
         environment.localBinInPath = true;
         # Configure custom keybinding for calculator
@@ -196,9 +200,15 @@
           #   ];
           # };
         };
+        # Replace with your actual UUID from Step 1
+        boot.resumeDevice = "/dev/disk/by-uuid/e03c3165-0f5e-4be9-b66b-fd9565c210a4";
+
         boot.kernelParams = [
           # Prevents the CNVi bus from going into unresponsive L1 sub-states
           "pcie_aspm=off"
+          "resume_offset=10644383"
+          "acpi_sleep=s3_bios,s3_mode"
+          "nowatchdog"
         ];
 
         boot.extraModprobeConfig = ''
@@ -209,6 +219,8 @@
 
           # Disable internal hardware power transitions triggering the reset
           options iwlwifi d0i3_disable=1
+          # Right speaker not working
+          options snd_hda_intel power_save=0 power_save_controller=N
         '';
         boot.loader.systemd-boot.enable = true;
         system.stateVersion = "26.05";
@@ -224,7 +236,10 @@
 
         xdg.portal = {
           enable = true;
-          extraPortals = [ pkgs.xdg-desktop-portal-gtk pkgs.kdePackages.xdg-desktop-portal-kde];
+          extraPortals = [
+            pkgs.xdg-desktop-portal-gtk
+            pkgs.kdePackages.xdg-desktop-portal-kde
+          ];
         };
 
       };

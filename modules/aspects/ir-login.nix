@@ -6,11 +6,13 @@
 
     services.howdy = {
       enable = true;
-      control = "sufficient";
+      control = "optional";
       settings = {
         video = {
           # Burayı birazdan doğru kamera yolu ile güncelleyeceğiz
           device_path = "/dev/video2";
+          timeout = 2;
+
         };
       };
     };
@@ -19,9 +21,10 @@
       # PAM (Authentication) Entegrasyonu
       services = {
         polkit.howdy.control = "[success=1 default=ignore]";
-        sudo.howdy.control = config.security.pam.howdy.control; # Sudo komutlarında yüz tanıma
-        login.howdy.control = config.security.pam.howdy.control; # TTY / Konsol girişinde
-        sddm.howdy.control = config.security.pam.howdy.control; # KDE SDDM kullanıyorsanız
+        sudo.howdy.control = "sufficient"; # Sudo komutlarında yüz tanıma
+        # login.howdy.control = "sufficient"; # TTY / Konsol girişinde
+        # sddm.howdy.control = "sufficient"; # KDE SDDM kullanıyorsanız
+        kde.howdy.control = "sufficient"; # KDE SDDM kullanıyorsanız
       };
     };
   };

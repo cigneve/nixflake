@@ -105,6 +105,7 @@
           ui = {
             color = "always";
             pager = "delta";
+            merge-editor = "${pkgs.meld}/bin/meld";
             editor = "${jj-conventional-hx}/bin/jj-conventional-hx";
           };
           diff = {

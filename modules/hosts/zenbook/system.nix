@@ -101,10 +101,6 @@
           runtimeDir = "/run/user/1000/";
           waylandDisplay = "wayland-0";
           ignoreWaylandDisplayEnv = false;
-          config = {
-            # e.g. "activation_time" = "0.5";
-            # More Configuration Options
-          };
         };
 
         # Assuming gnome-calculator is installed
@@ -115,26 +111,28 @@
           pkgs.ngrok
         ];
         environment.localBinInPath = true;
+
         # Configure custom keybinding for calculator
-        # dconf.settings = {
-        #   "org/gnome/settings-daemon/plugins/media-keys" = {
-        #     # Empty the default bindings if present
-        #     calculator = [ "''" ];
-        #     calculator-static = [ "''" ];
+        # Configure custom keybinding for calculator
+        dconf.settings = {
+          "org/gnome/settings-daemon/plugins/media-keys" = {
+            # Empty the default bindings if present
+            calculator = [ "''" ];
+            calculator-static = [ "''" ];
 
-        #     # Set up custom keybinding
-        #     custom-keybindings = [
-        #       "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/"
-        #     ];
-        #   };
+            # Set up custom keybinding
+            custom-keybindings = [
+              "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/"
+            ];
+          };
 
-        #   # Configure the custom keybinding
-        #   "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0" = {
-        #     name = "Calculator";
-        #     binding = "XF86Calculator";
-        #     command = "sh -c 'if pidof qalculate-qt > /dev/null; then kill $(pidof gnome-calculator); else qalculate-qt; fi'";
-        #   };
-        # };
+          # Configure the custom keybinding
+          "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0" = {
+            name = "Calculator";
+            binding = "XF86Calculator";
+            command = "sh -c 'if pidof qalculate-qt > /dev/null; then kill $(pidof qalculate-qt); else qalculate-qt; fi'";
+          };
+        };
 
         environment.sessionVariables = {
           KWIN_FORCE_ASSUME_HDR_SUPPORT = "1";

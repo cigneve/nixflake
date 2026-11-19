@@ -10,7 +10,7 @@
   }: {
     programs.gh = {
       enable = true;
-      enableGitCredentialHelper = true;
+      # enableGitCredentialHelper = true;
       settings.git_protocol = "ssh";
     };
 

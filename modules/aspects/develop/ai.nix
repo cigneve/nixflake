@@ -26,21 +26,21 @@
         programs.opencode = {
           enable = true;
           package = pkgs.opencode; # Or inputs'.opencode.packages.default depending on your flake inputs
-          settings = {
-            "permission" = {
-              "bash" = {
-                "rm *" = "ask";
-                "git push *" = "ask";
-                "git commit *" = "ask";
-              };
-            };
-            "lsp" = {
-              "gopls" = {
-                "command" = [ "gopls" ];
-                "extensions" = [ ".go" ];
-              };
-            };
-          };
+          # settings = {
+          #   "permission" = {
+          #     "bash" = {
+          #       "rm *" = "ask";
+          #       "git push *" = "ask";
+          #       "git commit *" = "ask";
+          #     };
+          #   };
+          #   "lsp" = {
+          #     "gopls" = {
+          #       "command" = [ "gopls" ];
+          #       "extensions" = [ ".go" ];
+          #     };
+          #   };
+          # };
         };
 
       };

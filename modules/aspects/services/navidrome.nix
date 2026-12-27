@@ -27,8 +27,8 @@
               image = "docker.io/deluan/navidrome:latest";
               publishPorts = [ "4533:4533" ];
               volumes = [
-                "/persistent/storage/navidrome/data:/data:Z,U"
-                "/persistent/storage/navidrome/music:/music:ro,Z,U"
+                "/storage/navidrome/data:/data:Z,U"
+                "/storage/navidrome/music:/music:ro,Z,U"
               ];
               environments = {
                 "ND_MUSICFOLDER" = "/music";
@@ -39,8 +39,8 @@
             };
             serviceConfig = {
               ExecStartPre = [
-                "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/navidrome/data"
-                "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/navidrome/music"
+                "-${pkgs.coreutils}/bin/mkdir -p /storage/navidrome/data"
+                "-${pkgs.coreutils}/bin/mkdir -p /storage/navidrome/music"
               ];
             };
           };

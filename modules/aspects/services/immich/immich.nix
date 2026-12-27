@@ -20,9 +20,9 @@
         DB_HOSTNAME = "127.0.0.1";
         REDIS_HOSTNAME = "127.0.0.1";
       };
-      databaseLocation = "/persistent/storage/immich/db";
-      dataLocation = "/persistent/storage/immich/data";
-      cacheLocation = "/persistent/storage/immich/cache";
+      databaseLocation = "/storage/immich/db";
+      dataLocation = "/storage/immich/data";
+      cacheLocation = "/storage/immich/cache";
       podName = "immich-pod";
     in
     {

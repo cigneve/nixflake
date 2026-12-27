@@ -38,8 +38,8 @@
           # Optional: Add "/dev/dri:/dev/dri" under `devices = [ ... ]` for hardware transcoding
           # userns = "keep-id";
           volumes = [
-            "/persistent/storage/jellyfin/config:/config:Z,U"
-            "/persistent/storage/data/media:/data/media:Z,U" # Shared media root
+            "/storage/jellyfin/config:/config:Z,U"
+            "/storage/data/media:/data/media:Z,U" # Shared media root
           ];
           environments = {
             "PUID" = "0"; # Add this to bypass s6 supplementary group modification
@@ -49,8 +49,8 @@
         };
         serviceConfig = {
           ExecStartPre = [
-            "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/jellyfin/config"
-            "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/data/media"
+            "-${pkgs.coreutils}/bin/mkdir -p /storage/jellyfin/config"
+            "-${pkgs.coreutils}/bin/mkdir -p /storage/data/media"
           ];
         };
       };
@@ -72,7 +72,7 @@
       containerConfig = {
         pod = "arr-pod.pod";
         image = "lscr.io/linuxserver/prowlarr:latest";
-        volumes = [ "/persistent/storage/prowlarr/config:/config:Z,U" ];
+        volumes = [ "/storage/prowlarr/config:/config:Z,U" ];
         environments = {
           "PUID" = "0"; # Add this to bypass s6 supplementary group modification
           "PGID" = "0"; # Add this to bypass s6 supplementary group modification
@@ -80,7 +80,7 @@
         };
       };
       serviceConfig = {
-        ExecStartPre = [ "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/prowlarr/config" ];
+        ExecStartPre = [ "-${pkgs.coreutils}/bin/mkdir -p /storage/prowlarr/config" ];
       };
     };
   };
@@ -101,8 +101,8 @@
         pod = "arr-pod.pod";
         image = "lscr.io/linuxserver/radarr:latest";
         volumes = [
-          "/persistent/storage/radarr/config:/config:Z,U"
-          "/persistent/storage/data:/data:Z,U"
+          "/storage/radarr/config:/config:Z,U"
+          "/storage/data:/data:Z,U"
         ];
         environments = {
           "PUID" = "0"; # Add this to bypass s6 supplementary group modification
@@ -112,8 +112,8 @@
       };
       serviceConfig = {
         ExecStartPre = [
-          "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/radarr/config"
-          "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/data/media/movies"
+          "-${pkgs.coreutils}/bin/mkdir -p /storage/radarr/config"
+          "-${pkgs.coreutils}/bin/mkdir -p /storage/data/media/movies"
         ];
       };
     };
@@ -135,19 +135,19 @@
         pod = "arr-pod.pod";
         image = "lscr.io/linuxserver/sonarr:latest";
         volumes = [
-          "/persistent/storage/sonarr/config:/config:Z,U"
-          "/persistent/storage/data:/data:Z,U"
+          "/storage/sonarr/config:/config:Z,U"
+          "/storage/data:/data:Z,U"
         ];
         environments = {
-          "PUID" = "1001"; # Add this to bypass s6 supplementary group modification
-          "PGID" = "1001"; # Add this to bypass s6 supplementary group modification
+          "PUID" = "0"; # Add 0to bypass s6 0group modification
+          "PGID" = "0"; # Add 0to bypass s6 0group modification
           "TZ" = "Etc/UTC";
         };
       };
       serviceConfig = {
         ExecStartPre = [
-          "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/sonarr/config"
-          "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/data/media/tv"
+          "-${pkgs.coreutils}/bin/mkdir -p /0/config"
+          "-${pkgs.coreutils}/bin/mkdir -p /storage/data/media/tv"
         ];
       };
     };
@@ -169,19 +169,19 @@
         pod = "arr-pod.pod";
         image = "lscr.io/linuxserver/lidarr:latest";
         volumes = [
-          "/persistent/storage/lidarr/config:/config:Z,U"
-          "/persistent/storage/data:/data:Z,U"
+          "/storage/lidarr/config:/config:Z,U"
+          "/storage/data:/data:Z,U"
         ];
         environments = {
-          "PUID" = "1001"; # Add this to bypass s6 supplementary group modification
-          "PGID" = "1001"; # Add this to bypass s6 supplementary group modification
+          "PUID" = "0"; # Add 0to bypass s6 supplementary group modification
+          "PGID" = "0"; # Add 0to bypass s6 supplementary group modification
           "TZ" = "Etc/UTC";
         };
       };
       serviceConfig = {
         ExecStartPre = [
-          "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/lidarr/config"
-          "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/data/media/music"
+          "-${pkgs.coreutils}/bin/mkdir -p /storage/lidarr/config"
+          "-${pkgs.coreutils}/bin/mkdir -p /storage/data/media/music"
         ];
       };
     };
@@ -204,19 +204,19 @@
         # Note: linuxserver provides readarr mostly via the :develop or :latest tag
         image = "lscr.io/linuxserver/readarr:develop";
         volumes = [
-          "/persistent/storage/readarr/config:/config:Z,U"
-          "/persistent/storage/data:/data:Z,U"
+          "/storage/readarr/config:/config:Z,U"
+          "/storage/data:/data:Z,U"
         ];
         environments = {
-          "PUID" = "1001"; # Add this to bypass s6 supplementary group modification
-          "PGID" = "1001"; # Add this to bypass s6 supplementary group modification
+          "PUID" = "0"; # Add this to bypass s6 supplementary group modification
+          "PGID" = "0"; # Add this to bypass s6 supplementary group modification
           "TZ" = "Etc/UTC";
         };
       };
       serviceConfig = {
         ExecStartPre = [
-          "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/readarr/config"
-          "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/data/media/books"
+          "-${pkgs.coreutils}/bin/mkdir -p /storage/readarr/config"
+          "-${pkgs.coreutils}/bin/mkdir -p /storage/data/media/books"
         ];
       };
     };
@@ -238,19 +238,19 @@
         pod = "arr-pod.pod";
         image = "lscr.io/linuxserver/bazarr:latest";
         volumes = [
-          "/persistent/storage/bazarr/config:/config:Z,U"
-          "/persistent/storage/data:/data:Z,U"
+          "/storage/bazarr/config:/config:Z,U"
+          "/storage/data:/data:Z,U"
         ];
         environments = {
-          "PUID" = "1001"; # Add this to bypass s6 supplementary group modification
-          "PGID" = "1001"; # Add this to bypass s6 supplementary group modification
+          "PUID" = "0"; # Add this to bypass s6 supplementary group modification
+          "PGID" = "0"; # Add this to bypass s6 supplementary group modification
           "TZ" = "Etc/UTC";
         };
       };
       serviceConfig = {
         ExecStartPre = [
-          "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/bazarr/config"
-          "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/data/media/subs"
+          "-${pkgs.coreutils}/bin/mkdir -p /storage/bazarr/config"
+          "-${pkgs.coreutils}/bin/mkdir -p /storage/data/media/subs"
         ];
       };
     };
@@ -281,8 +281,8 @@
               image = "lscr.io/linuxserver/qbittorrent:latest";
               pod = "arr-pod.pod";
               volumes = [
-                "/persistent/storage/qbittorrent/config:/config:Z,U"
-                "/persistent/storage/data/torrents:/data/torrents:Z,U"
+                "/storage/qbittorrent/config:/config:Z,U"
+                "/storage/data/torrents:/data/torrents:Z,U"
               ];
               environments = {
                 "PUID" = "0"; # Add this to bypass s6 supplementary group modification
@@ -294,15 +294,15 @@
             serviceConfig = {
               ExecStartPre = [
                 # Create standard directories
-                "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/qbittorrent/config/qBittorrent/config"
-                "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/data/torrents"
+                "-${pkgs.coreutils}/bin/mkdir -p /storage/qbittorrent/config/qBittorrent/config"
+                "-${pkgs.coreutils}/bin/mkdir -p /storage/data/torrents"
 
                 # Declaratively update the INI file via Python
                 # "+${pkgs.writers.writePython3Bin "configure-qbittorrent" { } ''
                 #   import configparser
                 #   import os
 
-                #   config_path = "/persistent/storage/qbittorrent/config/qBittorrent/config/qBittorrent.ini"
+                #   config_path = "/storage/qbittorrent/config/qBittorrent/config/qBittorrent.ini"
                 #   config = configparser.ConfigParser(interpolation=None)
 
                 #   # Keep ini keys case-sensitive

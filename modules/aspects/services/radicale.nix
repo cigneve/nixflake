@@ -31,7 +31,8 @@
               publishPorts = [ "15232:5232" ];
               volumes = [
                 # Persistent storage for configuration and calendar data files
-                "/persistent/storage/radicale/data:/data:Z,U"
+                "/storage/radicale/data:/data:Z,U"
+                "/storage/radicale/config:/config:ro"
               ];
               environments = {
                 "TAKE_FILE_OWNERSHIP" = "true";
@@ -39,7 +40,8 @@
             };
             serviceConfig = {
               ExecStartPre = [
-                "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/radicale/data"
+                "-${pkgs.coreutils}/bin/mkdir -p /storage/radicale/data"
+                "-${pkgs.coreutils}/bin/mkdir -p /storage/radicale/config"
               ];
             };
           };

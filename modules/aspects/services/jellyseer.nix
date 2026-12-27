@@ -20,7 +20,7 @@
         # init = true;
 
         volumes = [
-          "/persistent/storage/seerr/config:/app/config:Z,U"
+          "/storage/seerr/config:/app/config:Z,U"
         ];
 
         environments = {
@@ -39,7 +39,7 @@
       };
       serviceConfig = {
         ExecStartPre = [
-          "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/seerr/config"
+          "-${pkgs.coreutils}/bin/mkdir -p /storage/seerr/config"
         ];
       };
     };

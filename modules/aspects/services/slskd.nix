@@ -30,9 +30,9 @@
                 "50300:50300"    # Soulseek incoming listening port
               ];
               volumes = [
-                "/persistent/storage/slskd/app:/app:Z,U"
+                "/storage/slskd/app:/app:Z,U"
                 # Exposes the shared music folder so slskd can download to it and read shares
-                "/persistent/storage/data/media/music:/data/media/music:Z,U"
+                "/storage/data/media/music:/data/media/music:Z,U"
               ];
               environments = {
                 "SLSKD_REMOTE_CONFIGURATION" = "true";
@@ -42,8 +42,8 @@
             };
             serviceConfig = {
               ExecStartPre = [
-                "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/slskd/app"
-                "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/data/media/music"
+                "-${pkgs.coreutils}/bin/mkdir -p /storage/slskd/app"
+                "-${pkgs.coreutils}/bin/mkdir -p /storage/data/media/music"
               ];
             };
           };

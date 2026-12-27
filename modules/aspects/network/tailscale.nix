@@ -21,11 +21,11 @@
           '';
         };
       };
-      environment.persistence."/persist" = {
-        directories = [
-          "/var/lib/tailscale"
-        ];
-      };
+      # environment.persistence."/persist" = {
+      #   directories = [
+      #     "/var/lib/tailscale"
+      #   ];
+      # };
       sops.secrets.tskey = { };
     };
 }

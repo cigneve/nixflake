@@ -71,8 +71,8 @@
             # Mount the Nix-generated Caddyfile as read-only
             "${caddyfile}:/etc/caddy/Caddyfile:ro,Z"
             # Persistent storage for Let's Encrypt certificates is critical to avoid rate limits
-            "/persistent/storage/caddy/data:/data:Z,U"
-            "/persistent/storage/caddy/config:/config:Z,U"
+            "/storage/caddy/data:/data:Z,U"
+            "/storage/caddy/config:/config:Z,U"
             "/var/run/tailscale/tailscaled.sock:/var/run/tailscale/tailscaled.sock"
           ];
           environments = {
@@ -81,8 +81,8 @@
         };
         serviceConfig = {
           ExecStartPre = [
-            "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/caddy/data"
-            "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/caddy/config"
+            "-${pkgs.coreutils}/bin/mkdir -p /storage/caddy/data"
+            "-${pkgs.coreutils}/bin/mkdir -p /storage/caddy/config"
           ];
         };
       };

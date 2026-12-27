@@ -27,7 +27,7 @@
               image = "codeberg.org/readeck/readeck:latest";
               publishPorts = [ "8000:8000" ];
               volumes = [
-                "/persistent/storage/readeck:/readeck:Z,U"
+                "/storage/readeck:/readeck:Z,U"
               ];
               environments = {
                 "READECK_SERVER_HOST" = "0.0.0.0";
@@ -36,7 +36,7 @@
               };
             };
             serviceConfig = {
-              ExecStartPre = "-${pkgs.coreutils}/bin/mkdir -p /persistent/storage/readeck";
+              ExecStartPre = "-${pkgs.coreutils}/bin/mkdir -p /storage/readeck";
             };
           };
         };

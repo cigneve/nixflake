@@ -44,24 +44,24 @@
     nixos = {
       imports = [
         inputs.disko.nixosModules.disko
-        inputs.impermanence.nixosModules.impermanence
+        # inputs.impermanence.nixosModules.impermanence
         ./_disko.nix
       ];
-      environment.persistence."/persistent" = {
-        hideMounts = true;
-        directories = [
-          "/var/log"
-          "/var/lib/bluetooth"
-          "/var/lib/nixos"
-          "/var/lib/systemd/coredump"
-          "/etc/ssh"
-          "/home" # Persists all user home folders
-        ];
-        files = [
-          "/etc/machine-id"
+      # environment.persistence."/persistent" = {
+      #   hideMounts = true;
+      #   directories = [
+      #     "/var/log"
+      #     "/var/lib/bluetooth"
+      #     "/var/lib/nixos"
+      #     "/var/lib/systemd/coredump"
+      #     "/etc/ssh"
+      #     "/home" # Persists all user home folders
+      #   ];
+      #   files = [
+      #     "/etc/machine-id"
 
-        ];
-      };
+      #   ];
+      # };
       boot.loader.systemd-boot.enable = true;
       system.stateVersion = "26.05";
       boot.initrd.availableKernelModules = [

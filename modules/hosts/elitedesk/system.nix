@@ -16,6 +16,7 @@
       services
       services._.karakeep
       services._.kavita
+      services._.grimmory
       services._.immich
       services._.mealie
       services._.readeck

@@ -74,6 +74,7 @@
             # inputs.self.overlays.additions
             # inputs.self.overlays.modifications
             stablePackages
+            inputs.asus-numberpad-driver.overlays.default
 
             # inputs.nur.overlays.default
 

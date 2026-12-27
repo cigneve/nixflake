@@ -53,6 +53,7 @@
 
         i18n.inputMethod = {
           enable = true;
+          ibus.waylandFrontend = true;
           type = "ibus";
           # fcitx5.addons = with pkgs; [
           #   fcitx5-mozc
@@ -112,33 +113,11 @@
         ];
         environment.localBinInPath = true;
 
-        # Configure custom keybinding for calculator
-        # Configure custom keybinding for calculator
-        dconf.settings = {
-          "org/gnome/settings-daemon/plugins/media-keys" = {
-            # Empty the default bindings if present
-            calculator = [ "''" ];
-            calculator-static = [ "''" ];
-
-            # Set up custom keybinding
-            custom-keybindings = [
-              "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/"
-            ];
-          };
-
-          # Configure the custom keybinding
-          "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0" = {
-            name = "Calculator";
-            binding = "XF86Calculator";
-            command = "sh -c 'if pidof qalculate-qt > /dev/null; then kill $(pidof qalculate-qt); else qalculate-qt; fi'";
-          };
-        };
-
         environment.sessionVariables = {
           KWIN_FORCE_ASSUME_HDR_SUPPORT = "1";
         };
 
-        services.thermald.enable = true;
+        # services.thermald.enable = true;
 
         # TODO: add to aspect
         services.displayManager.sddm = {
@@ -231,6 +210,13 @@
           "sd_mod"
           "vmd"
         ];
+        programs.atop = {
+          enable = true;
+          settings = {
+            flags = "a1f";
+            interval = 10;
+          };
+        };
 
         xdg.portal = {
           enable = true;
@@ -239,7 +225,9 @@
             pkgs.kdePackages.xdg-desktop-portal-kde
           ];
         };
-
+        services.gvfs.enable = true;
+         networking.firewall.allowedTCPPorts = [ 8787 ];
+         networking.firewall.allowedUDPPorts = [ 8788 ];
       };
   };
 }

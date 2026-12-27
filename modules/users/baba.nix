@@ -34,6 +34,27 @@ in
         inputs.sops-nix.homeManagerModule
       ];
 
+      # Configure custom keybinding for calculator
+      dconf.settings = {
+        "org/gnome/settings-daemon/plugins/media-keys" = {
+          # Empty the default bindings if present
+          calculator = [ "''" ];
+          calculator-static = [ "''" ];
+
+          # Set up custom keybinding
+          custom-keybindings = [
+            "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/"
+          ];
+        };
+
+        # Configure the custom keybinding
+        "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0" = {
+          name = "Calculator";
+          binding = "XF86Calculator";
+          command = "sh -c 'if pidof qalculate-qt > /dev/null; then kill $(pidof qalculate-qt); else qalculate-qt; fi'";
+        };
+      };
+
       sops = {
         defaultSopsFile = ../../secrets/user-secrets.yaml;
         defaultSopsFormat = "yaml";
@@ -204,6 +225,7 @@ in
       home-manager.useUserPackages = true;
       home-manager.extraSpecialArgs = { inherit inputs; };
       home-manager.backupFileExtension = "backup";
+
 
       users.users.baba =
         if pkgs.stdenv.isLinux then
